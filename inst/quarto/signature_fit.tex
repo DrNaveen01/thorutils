@@ -1,0 +1,15 @@
+% Load in the aiimsp-pdf preamble. Uses TikZ from border.tex.
+% Frame margins L/R/T/B = 0.55/0.50/0.60/0.70 inches.
+\newcommand{\SignatureFrame}[1]{%
+  \clearpage
+  \thispagestyle{empty}%
+  \noindent
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[inner sep=0pt,outer sep=0pt,anchor=center]
+      at ([xshift=0.025in,yshift=0.05in]current page.center)
+      {\includegraphics[width=\dimexpr\paperwidth-1.05in-4mm\relax,
+        height=\dimexpr\paperheight-1.30in-4mm\relax,
+        keepaspectratio]{#1}};
+  \end{tikzpicture}\par
+  \clearpage
+}
