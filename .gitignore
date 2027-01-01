@@ -1,0 +1,145 @@
+# thorutils | Place beside DESCRIPTION at the repository root.
+# Check a rule with git check-ignore -v -- path/to/file
+# Already tracked files remain tracked. Review git ls-files -ci --exclude-standard
+
+# 1. R sessions and RStudio state
+# Keep the shared .Rproj and project .Rprofile (renv startup).
+.Rproj.user/
+.Rhistory
+.Rapp.history
+.RData
+.RDataTmp
+.Ruserdata
+Rplots.pdf
+.Renviron
+.Renviron.local
+.Rprofile.local
+.Rbuildignore
+
+# 2. Local configuration and credentials
+# Keep sanitised examples. Never store real credentials in templates.
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+.httr-oauth
+.secrets/
+.gargle/
+.netrc
+/config.local.yml
+/credentials.json
+/secrets.yml
+*.key
+*.p12
+*.pfx
+
+# 3. R package builds, checks and local installations
+# Keep DESCRIPTION, NAMESPACE, .Rbuildignore, R/, man/ and tests/.
+# Keep generated Rd files, README.md, man/figures/ and test snapshots.
+/thorutils_*.tar.gz
+/thorutils_*.tgz
+/thorutils_*.zip
+/thorutils.pdf
+/*.Rcheck/
+/.Rcheck/
+/check/
+/revdep/checks/
+/revdep/library/
+/revdep/checks.noindex/
+/revdep/library.noindex/
+/lib-local/
+00LOCK*/
+
+# 4. Compiled package objects
+# Keep C/C++ sources, headers, Makevars and RcppExports files.
+/src/**/*.o
+/src/**/*.obj
+/src/**/*.so
+/src/**/*.dll
+/src/**/*.dylib
+/src/**/*.mod
+/src/**/symbols.rds
+
+# 5. renv machine-specific files
+# Keep renv.lock, renv/activate.R, renv/settings.json and renv/.gitignore.
+/renv/library/
+/renv/staging/
+/renv/cache/
+/renv/sandbox/
+/renv/lock/
+/renv/local/
+/renv/cellar-local/
+
+# 6. Quarto, knitr, bookdown and vignette output
+# Keep .qmd, .Rmd, .bib, .csl, _extensions/, _freeze/ and _quarto.yml.
+.quarto/
+*_cache/
+*.knit.md
+*.utf8.md
+/_book/
+/_bookdown_files/
+/_site/
+/vignettes/*.html
+/vignettes/*.knit.R
+/doc/
+/Meta/
+# Enable only if the website is built elsewhere and docs/ is disposable.
+# /docs/
+
+# 7. LaTeX intermediates
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.lot
+*.synctex.gz
+*.toc
+*.nav
+*.snm
+
+# 8. Private research inputs and local exports (root directories only)
+# Keep public package data, data-raw scripts and approved inst/extdata fixtures.
+# Files outside these paths need separate review before staging.
+/private/
+/data-private/
+/data-raw/private/
+/data-raw/restricted/
+/exports-local/
+/scratch/
+/tmp/
+
+# 9. Test reports, profiling and build caches
+/coverage/
+/coverage.xml
+/.Rcache/
+/.Rprof
+/Rprof.out
+*.gcda
+*.gcno
+*.gcov
+*.log
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+node_modules/
+
+# 10. OS metadata, editor state and Office lock files
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/*.local.json
+*.swp
+*.swo
+*~
+~$*
+.~lock.*#
+*.tmp
+
+# Keep document templates and test fixtures visible to Git.
+# Avoid global ignores for .docx, .xlsx, .pdf, .csv, .rds, .rda and .html.

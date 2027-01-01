@@ -1,0 +1,4 @@
+export(format_docx)
+export(autofit_docx)
+export(format_quarto)
+import(xml2)

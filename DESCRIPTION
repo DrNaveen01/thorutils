@@ -1,0 +1,13 @@
+Package: thorutils
+Type: Package
+Title: Format Word Documents After Quarto Rendering
+Version: 0.1.0
+Author: Naveen Suthar
+Maintainer: Naveen Suthar <aiims.drnaveen@gmail.com>
+Description: Set table widths, page borders, page size and margins in
+    existing Word documents and rendered Quarto projects.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Depends: R (>= 4.1.0)
+Imports: xml2, zip
+Config/roxygen2/version: 8.1.0
