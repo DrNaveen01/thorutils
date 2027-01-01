@@ -1,13 +1,15 @@
 Package: thorutils
 Type: Package
-Title: Format Word Documents After Quarto Rendering
-Version: 0.1.0
+Title: Word, PDF and Quarto Thesis Utilities
+Version: 0.3.0
 Author: Naveen Suthar
 Maintainer: Naveen Suthar <aiims.drnaveen@gmail.com>
-Description: Set table widths, page borders, page size and margins in
-    existing Word documents and rendered Quarto projects.
+Description: Format tables and pages in Word documents and rendered Quarto
+    projects. Export cropped or full PDF pages as PNG images and supply Quarto
+    resources for signature pages and citation placement. Create project
+    templates, audit citations, assemble figures and append mastercharts.
 License: MIT + file LICENSE
 Encoding: UTF-8
 Depends: R (>= 4.1.0)
-Imports: xml2, zip
-Config/roxygen2/version: 8.1.0
+Imports: grid, grDevices, utils, stats, tools, xml2, zip
+Suggests: magick, pdftools, qpdf, yaml, bibtex, officer, readxl, quarto, ggplot2

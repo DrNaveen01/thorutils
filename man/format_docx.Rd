@@ -8,7 +8,7 @@
 format_docx(path, output = NULL, autofit = c("window", "content",
   "fixed", "keep"), page_border = TRUE, border_color = "556B2F",
   border_width = 2, border_distance = 31, border_from = c("page", "text"),
-  a4 = FALSE, margins = NULL, overwrite = FALSE)
+  a4 = FALSE, margins = NULL, overwrite = FALSE, style = NULL)
 
 autofit_docx(path, output = NULL, autofit = "window", overwrite = FALSE)
 
@@ -26,6 +26,7 @@ format_quarto(...)
 \item{a4}{Set A4 size, respecting explicit landscape orientation.}
 \item{margins}{Inches, one value or top, right, bottom, left. NULL preserves margins.}
 \item{overwrite}{Allow replacement of an existing destination.}
+\item{style}{Optional thor_style list or YAML path overriding page and text settings.}
 \item{...}{Formatting arguments passed to format_docx. Exclude path, output and overwrite.}
 }
 \value{Invisibly returns the destination path or vector of rendered DOCX paths.}

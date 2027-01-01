@@ -16,13 +16,14 @@ property <- function(parent, name, later, attrs = NULL) {
   node
 }
 
-format_docx <- function(path, output = NULL, autofit = c("window", "content",
+.edit_docx <- function(path, output = NULL, autofit = c("window", "content",
                         "fixed", "keep"), page_border = TRUE,
                         border_color = "556B2F", border_width = 2,
                         border_distance = 31, border_from = c("page", "text"),
-                        a4 = FALSE, margins = NULL, overwrite = FALSE) {
+                        a4 = FALSE, margins = NULL, overwrite = FALSE, edit = NULL, tables_selected = "all") {
   autofit <- match.arg(autofit)
   border_from <- match.arg(border_from)
+  files <- validate_docx(path)
   path <- normalizePath(path, mustWork = TRUE)
   if (is.null(output)) output <- paste0(tools::file_path_sans_ext(path), "-formatted.docx")
   stopifnot(length(path) == 1L, length(output) == 1L,
@@ -40,12 +41,8 @@ format_docx <- function(path, output = NULL, autofit = c("window", "content",
               all(is.finite(margins) & margins >= 0))
   root <- tempfile()
   dir.create(root)
-  tmp <- tempfile(tmpdir = dirname(output), fileext = ".docx")
+  tmp <- tempfile(tmpdir = normalizePath(dirname(output)), fileext = ".docx")
   on.exit(unlink(c(root, tmp), recursive = TRUE), add = TRUE)
-  files <- zip::zip_list(path)$filename
-  if (!"word/document.xml" %in% files ||
-      any(grepl("^/|^[A-Za-z]:|(^|/)[.][.](/|$)", chartr("\\", "/", files))))
-    stop("Invalid DOCX archive.")
   zip::unzip(path, exdir = root)
   main <- file.path(root, "word", "document.xml")
   doc <- read_xml(main, options = "NONET")
@@ -82,7 +79,7 @@ format_docx <- function(path, output = NULL, autofit = c("window", "content",
   }
   if (autofit != "keep") {
     tables <- xml_find_all(body, ".//w:tbl[not(ancestor::w:tbl)]", word_ns)
-    for (tab in tables) {
+    for (tab in select_nodes(tables, tables_selected)) {
       pr <- property(tab, "tblPr", c("tblGrid","tr"))
       tail_tags <- c("tblCellMar","tblLook","tblCaption","tblDescription","tblPrChange")
       if (autofit != "fixed") {
@@ -92,6 +89,9 @@ format_docx <- function(path, output = NULL, autofit = c("window", "content",
       }
       property(pr, "tblLayout", tail_tags, c(type = if (autofit == "fixed") "fixed" else "autofit"))
     }
+  }
+  if (!is.null(edit)) {
+    if (length(formals(edit)) == 3L) edit(body, sections, root) else edit(body, sections)
   }
   write_xml(doc, main, options = "as_xml")
   zip::zipr(tmp, list.files(root, recursive = TRUE, all.files = TRUE),
